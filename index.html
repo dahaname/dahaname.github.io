@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Henford-on-Bagley</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="/en/henford/"><meta http-equiv="refresh" content="0;url=/en/henford/"><script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("reveal-lang");
+        } catch (error) {
+          saved = null;
+        }
+        var primary = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+        var lang = saved === "en" || saved === "ru" ? saved : /^ru/i.test(primary) ? "ru" : "en";
+        try {
+          localStorage.setItem("reveal-lang", lang);
+          document.cookie = "reveal-lang=" + lang + ";path=/;max-age=31536000;SameSite=Lax";
+        } catch (error) {
+          /* The redirect still works without storage. */
+        }
+        location.replace("/" + lang + "/{defaultWorldId}/" + location.search + location.hash);
+      })();
+    </script></head> <body> <p><a href="/en/henford/">English</a> · <a href="/ru/henford/">Русский</a></p> </body></html>
