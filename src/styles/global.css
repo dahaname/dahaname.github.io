@@ -381,7 +381,7 @@ a { color: inherit; }
 
 .release-title {
   max-width: 20em;
-  margin: clamp(28px, 3vw, 56px) 0 clamp(36px, 3.2vw, 64px);
+  margin: 0 0 24px;
   font-size: var(--type-title);
 }
 
@@ -393,18 +393,21 @@ a { color: inherit; }
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: var(--track);
-  line-height: 1.05;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-.release-title h1 { font-size: var(--type-title); }
+.release-title h1 {
+  font-size: var(--type-title);
+  line-height: 1.2;
+}
 
 .release-subtitle {
-  margin: clamp(12px, 1.4vw, 22px) 0 0;
+  margin: 8px 0 0;
   font-size: var(--type-subtitle);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: var(--track);
-  line-height: 1.15;
+  line-height: 1.5;
 }
 
 .page-section { margin: var(--section-gap) 0; }
@@ -415,14 +418,14 @@ a { color: inherit; }
 }
 
 .page-section.is-display {
-  margin-top: clamp(88px, 8vw, 140px);
-  padding-top: clamp(40px, 4vw, 72px);
+  margin-top: var(--section-gap);
+  padding-top: 24px;
   border-top: 1px solid #d9d9d9;
 }
 
 .page-section.is-display h2 {
-  margin-bottom: clamp(28px, 3vw, 48px);
-  font-size: var(--type-title);
+  margin-bottom: var(--heading-gap);
+  font-size: var(--type-section);
 }
 
 .frame-image,
@@ -447,23 +450,23 @@ a { color: inherit; }
 }
 
 .band-caption {
-  margin: clamp(12px, 1.2vw, 20px) 0 0;
-  font-size: var(--type-body);
-  font-weight: 500;
+  margin: 8px 0 0;
+  font-size: var(--type-caption);
+  font-weight: 400;
   letter-spacing: var(--track);
-  line-height: 1.3;
+  line-height: 1.5;
   text-align: center;
 }
 
 .resident {
   display: grid;
-  grid-template-columns: minmax(180px, 35%) minmax(0, 1fr);
-  column-gap: clamp(32px, 5vw, 112px);
+  grid-template-columns: minmax(180px, 46%) minmax(0, 1fr);
+  column-gap: 32px;
   align-items: center;
-  margin: clamp(56px, 5.5vw, 104px) 0;
+  margin: var(--section-gap) 0;
 }
 
-.resident.is-end { grid-template-columns: minmax(0, 1fr) minmax(180px, 35%); }
+.resident.is-end { grid-template-columns: minmax(0, 1fr) minmax(180px, 46%); }
 .resident.is-end .resident-photo { order: 2; }
 
 .resident-photo img {
@@ -479,25 +482,26 @@ a { color: inherit; }
 .resident-bio { margin: 0; }
 
 .resident-meta {
-  margin-top: 0.2em;
+  margin-top: 4px;
   font-size: var(--type-subtitle);
   letter-spacing: var(--track);
+  line-height: 1.5;
 }
 
 .resident-bio {
-  margin-top: clamp(20px, 2.2vw, 40px);
+  margin-top: 12px;
   max-width: 38rem;
   font-size: var(--type-body);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: var(--track);
+  line-height: 1.6;
 }
 
 .trait-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6em 1.4em;
-  margin: clamp(20px, 2.2vw, 40px) 0 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -521,12 +525,12 @@ a { color: inherit; }
 .meta-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(240px, 0.9fr);
-  gap: clamp(24px, 2.8vw, 56px);
+  gap: 24px;
   align-items: start;
 }
 
 .meta-grid h3 {
-  margin: 0 0 clamp(20px, 2vw, 36px);
+  margin: 0 0 12px;
   font-size: var(--type-section);
 }
 
@@ -534,7 +538,7 @@ a { color: inherit; }
   margin: 0;
   padding: 0 0 0 1.1em;
   font-size: var(--type-body);
-  line-height: 1.35;
+  line-height: 1.6;
 }
 
 .meta-grid li + li { margin-top: 0.7em; }
@@ -546,12 +550,12 @@ a { color: inherit; }
 }
 
 .warning-note h3 { margin-bottom: var(--space-3); }
-.warning-note p { margin: 0; font-size: var(--type-body); line-height: 1.35; }
+.warning-note p { margin: 0; font-size: var(--type-body); line-height: 1.6; }
 
 .download-action {
   display: flex;
   justify-content: center;
-  margin: var(--space-6) 0 var(--space-5);
+  margin: 24px 0 32px;
 }
 
 .button {
@@ -559,12 +563,12 @@ a { color: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: min(100%, 420px);
-  min-height: 112px;
-  padding: 22px 36px;
+  gap: 2px;
+  min-width: min(100%, 280px);
+  min-height: 48px;
+  padding: 10px 24px;
   border: 0;
-  border-radius: 28px;
+  border-radius: 12px;
   background: var(--color-button);
   color: #fff;
   font: inherit;
@@ -574,12 +578,12 @@ a { color: inherit; }
 }
 
 .button strong {
-  font-size: clamp(32px, 3vw, 42px);
+  font-size: var(--type-body);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--track);
 }
 
-.button span { font-size: 18px; letter-spacing: 0.03em; }
+.button span { font-size: var(--type-caption); letter-spacing: var(--track); }
 
 .button:disabled {
   cursor: not-allowed;
