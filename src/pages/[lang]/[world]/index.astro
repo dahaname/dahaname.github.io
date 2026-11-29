@@ -22,8 +22,8 @@ const ui = getUi(locale);
   <a class="skip-link" href="#world-map">{ui.skipToContent}</a>
   <LanguageSwitcher locale={locale} fixed />
   <main class="map-page" id="world-map">
-    <div class="stage">
-      <div class="canvas">
+    <div class="stage" data-map-width={world.map.width} data-map-height={world.map.height}>
+      <div class="canvas" style={`width:${world.map.width}px;height:${world.map.height}px`}>
         <img class="map-image" src={world.map.src} alt={world.copy.mapAlt} width={world.map.width} height={world.map.height} />
         <TitlePlaque
           x={world.plaque.x}
@@ -62,16 +62,68 @@ const ui = getUi(locale);
     </div>
   </main>
   <script is:inline>
+    function contentBox(canvas) {
+      var visual = canvas.getBoundingClientRect();
+      var scale = visual.width / canvas.offsetWidth;
+      var left = Infinity;
+      var top = Infinity;
+      var right = -Infinity;
+      var bottom = -Infinity;
+      if (!scale) return { left: left, top: top, right: right, bottom: bottom };
+      var nodes = canvas.querySelectorAll(".plaque, .lot-card, .lot-shape");
+      for (var i = 0; i < nodes.length; i++) {
+        var rect = nodes[i].getBoundingClientRect();
+        left = Math.min(left, (rect.left - visual.left) / scale);
+        top = Math.min(top, (rect.top - visual.top) / scale);
+        right = Math.max(right, (rect.right - visual.left) / scale);
+        bottom = Math.max(bottom, (rect.bottom - visual.top) / scale);
+      }
+      return { left: left, top: top, right: right, bottom: bottom };
+    }
+
+    function place(view, mapSize, safeStart, safeEnd, scale, cropStart) {
+      var safeLo = -safeStart * scale;
+      var safeHi = view - safeEnd * scale;
+      var coverLo = view - mapSize * scale;
+      var coverHi = 0;
+      var lo = Math.max(safeLo, coverLo);
+      var hi = Math.min(safeHi, coverHi);
+      if (lo <= hi) return cropStart ? lo : hi;
+      var centered = (view - mapSize * scale) / 2;
+      return Math.min(safeHi, Math.max(safeLo, centered));
+    }
+
     function fitMap() {
       var stage = document.querySelector(".stage");
       var canvas = document.querySelector(".canvas");
       if (!stage || !canvas) return;
-      var scale = stage.clientWidth / 3840;
-      canvas.style.setProperty("--map-scale", String(scale));
-      canvas.style.transform = "scale(" + scale + ")";
+      var mapW = Number(stage.getAttribute("data-map-width"));
+      var mapH = Number(stage.getAttribute("data-map-height"));
+      var viewW = stage.clientWidth;
+      var viewH = stage.clientHeight;
+      if (!mapW || !mapH || !viewW || !viewH) return;
+      var box = contentBox(canvas);
+      var pad = 16;
+      box.left = Math.max(0, box.left - pad);
+      box.top = Math.max(0, box.top - pad);
+      box.right = Math.min(mapW, box.right + pad);
+      box.bottom = Math.min(mapH, box.bottom + pad);
+      var contentW = box.right - box.left;
+      var contentH = box.bottom - box.top;
+      if (!isFinite(contentW) || !isFinite(contentH) || contentW <= 0 || contentH <= 0) return;
+      var contentScale = Math.min(viewW / contentW, viewH / contentH);
+      var coverScale = Math.max(viewW / mapW, viewH / mapH);
+      var scale = Math.min(contentScale, coverScale);
+      var tx = place(viewW, mapW, box.left, box.right, scale, true);
+      var ty = place(viewH, mapH, box.top, box.bottom, scale, false);
+      canvas.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
     }
     fitMap();
     window.addEventListener("resize", fitMap);
+    if (window.ResizeObserver) {
+      var stage = document.querySelector(".stage");
+      if (stage) new ResizeObserver(fitMap).observe(stage);
+    }
     try {
       sessionStorage.setItem("intro-seen", "1");
     } catch (error) {

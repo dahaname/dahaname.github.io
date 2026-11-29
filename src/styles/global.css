@@ -92,17 +92,15 @@ a { color: inherit; }
 }
 
 .map-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--color-map);
 }
 
 .stage {
-  width: min(100vw, calc(100dvh * 3840 / 2160));
-  aspect-ratio: 3840 / 2160;
+  width: 100%;
+  height: 100%;
   position: relative;
   overflow: hidden;
   background: var(--color-stage);
@@ -112,8 +110,6 @@ a { color: inherit; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 3840px;
-  height: 2160px;
   transform-origin: top left;
   transform: scale(var(--map-scale, 0.25));
 }
@@ -121,8 +117,8 @@ a { color: inherit; }
 .map-image {
   position: absolute;
   inset: 0;
-  width: 3840px;
-  height: 2160px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
