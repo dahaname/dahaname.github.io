@@ -1,0 +1,37 @@
+---
+interface ProfileImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  name: string;
+  meta?: string;
+  bio?: string;
+  traits?: string[];
+  images: ProfileImage[];
+  imageSide?: "start" | "end";
+}
+
+const { name, meta, bio, traits = [], images, imageSide = "start" } = Astro.props;
+---
+
+<article class:list={["resident", { "is-end": imageSide === "end" }]}>
+  <div class="resident-photo">
+    {images.map((image) => <img src={image.src} alt={image.alt} />)}
+  </div>
+  <div class="resident-copy">
+    <h5>{name}</h5>
+    {meta && <p class="resident-meta">{meta}</p>}
+    {bio && <p class="resident-bio">{bio}</p>}
+    {
+      traits.length > 0 && (
+        <ul class="trait-list">
+          {traits.map((trait) => (
+            <li>{trait}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>

@@ -1,6 +1,9 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import MetaGrid from "../../../components/library/MetaGrid.astro";
+import OverviewSlides from "../../../components/library/OverviewSlides.astro";
+import CharacterProfile from "../../../components/library/CharacterProfile.astro";
+import ShotGrid from "../../../components/library/ShotGrid.astro";
 import PageHeader from "../../../components/library/PageHeader.astro";
 import PageSection from "../../../components/library/PageSection.astro";
 import { worldPath } from "../../../i18n/config";
@@ -24,7 +27,38 @@ const copy = release.copy;
 const backHref = worldPath(locale, world.id);
 const label = (key?: string) => (key ? copy.labels[key] ?? "" : "");
 const people = new Map(release.characters.map((character) => [character.id, character]));
-const hero = release.sections.find((section) => section.kind === "hero");
+
+interface Section {
+  kind: string;
+  src?: string;
+  alt?: string;
+  title?: string;
+  images?: string[];
+  ids?: string[];
+  caption?: string;
+}
+
+interface Apartment {
+  gallery: Section;
+  people?: Section;
+  band?: Section;
+}
+
+const sections = release.sections as Section[];
+const hero = sections.find((section) => section.kind === "hero");
+const overview = sections.find((section) => section.kind === "slides");
+const apartments: Apartment[] = [];
+let current: Apartment | null = null;
+for (const section of sections) {
+  if (section.kind === "gallery") {
+    current = { gallery: section };
+    apartments.push(current);
+  } else if (section.kind === "people" && current) {
+    current.people = section;
+  } else if (section.kind === "band" && current) {
+    current.band = section;
+  }
+}
 const warning = copy.warning.trim();
 ---
 
@@ -45,71 +79,62 @@ const warning = copy.warning.trim();
         {copy.subtitle && <p class="release-subtitle">{copy.subtitle}</p>}
       </header>
 
+      {hero?.src && <img class="frame-image" src={hero.src} alt={label(hero.alt)} />}
+
       {
-        release.sections.map((section) => {
-          if (section.kind === "hero" && section.src) {
-            return <img class="frame-image" src={section.src} alt={label(section.alt)} />;
-          }
-          if (section.kind === "framed" && section.src) {
-            return (
-              <PageSection title={label(section.title)}>
-                <img class="frame-image" src={section.src} alt={label(section.alt)} />
-              </PageSection>
-            );
-          }
-          if (section.kind === "gallery") {
-            const heading = label(section.title);
-            return (
-              <PageSection title={heading}>
-                <div class="shot-grid">
-                  {section.images.map((src, index) => (
-                    <img src={src} alt={`${heading} ${index + 1}`} />
-                  ))}
-                </div>
-              </PageSection>
-            );
-          }
-          if (section.kind === "people") {
-            return (
-              <PageSection title={label(section.title)}>
-                {section.ids.map((id) => {
-                  const character = people.get(id);
-                  const person = copy.characters[id];
-                  if (!character || !person) return null;
-                  return (
-                    <article class:list={["resident", { "is-end": character.imageSide === "end" }]}>
-                      <div class="resident-photo">
-                        {character.images.map((image) => (
-                          <img src={image.src} alt={person.alts[image.alt] ?? person.name} />
-                        ))}
-                      </div>
-                      <div>
-                        <h3>{person.name}</h3>
-                        {person.meta && <p class="resident-meta">{person.meta}</p>}
-                        {person.bio && <p class="resident-bio">{person.bio}</p>}
-                        {person.traits.length > 0 && (
-                          <ul class="trait-list">
-                            {person.traits.map((trait) => (
-                              <li>{trait}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-              </PageSection>
-            );
-          }
-          if (section.kind === "band" && section.src) {
-            return (
-              <figure class="page-section">
-                <img class="band-image" src={section.src} alt={label(section.alt)} />
-                {section.caption && <figcaption class="band-caption">{label(section.caption)}</figcaption>}
-              </figure>
-            );
-          }
-          return null;
+        overview?.images && overview.images.length > 0 && (
+          <PageSection title={label(overview.title)}>
+            <OverviewSlides
+              images={overview.images}
+              alt={label(overview.alt)}
+              previousLabel={ui.previousPhoto}
+              nextLabel={ui.nextPhoto}
+            />
+          </PageSection>
+        )
+      }
+
+      {
+        apartments.map((apartment) => {
+          const heading = label(apartment.gallery.title);
+          return (
+            <PageSection title={heading} level={3}>
+              <ShotGrid
+                images={apartment.gallery.images ?? []}
+                alts={(apartment.gallery.images ?? []).map((_, index) => `${heading} ${index + 1}`)}
+                previousLabel={ui.previousPhoto}
+                nextLabel={ui.nextPhoto}
+                closeLabel={ui.closePhoto}
+              />
+              {apartment.people && (
+                <PageSection title={label(apartment.people.title)} level={4}>
+                  {(apartment.people.ids ?? []).map((id) => {
+                    const character = people.get(id);
+                    const person = copy.characters[id];
+                    if (!character || !person) return null;
+                    return (
+                      <CharacterProfile
+                        name={person.name}
+                        meta={person.meta}
+                        bio={person.bio}
+                        traits={person.traits}
+                        imageSide={character.imageSide === "end" ? "end" : "start"}
+                        images={character.images.map((image) => ({
+                          src: image.src,
+                          alt: person.alts[image.alt] ?? person.name,
+                        }))}
+                      />
+                    );
+                  })}
+                </PageSection>
+              )}
+              {apartment.band?.src && (
+                <figure class="family-band">
+                  <img class="band-image" src={apartment.band.src} alt={label(apartment.band.alt)} />
+                </figure>
+              )}
+            </PageSection>
+          );
         })
       }
 

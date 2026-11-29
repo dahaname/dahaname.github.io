@@ -1,0 +1,43 @@
+---
+interface Props {
+  images: string[];
+  alt: string;
+  previousLabel: string;
+  nextLabel: string;
+}
+
+const { images, alt, previousLabel, nextLabel } = Astro.props;
+---
+
+<div class="overview-slides" data-overview data-images={JSON.stringify(images)}>
+  <div class="overview-frame">
+    <img class="overview-slide" src={images[0]} alt={alt} />
+    <button class="overview-nav is-prev" type="button" data-overview-prev aria-label={previousLabel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <button class="overview-nav is-next" type="button" data-overview-next aria-label={nextLabel}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  document.querySelectorAll("[data-overview]").forEach((root) => {
+    const images = JSON.parse(root.getAttribute("data-images") || "[]");
+    const image = root.querySelector(".overview-slide");
+    const previous = root.querySelector("[data-overview-prev]");
+    const next = root.querySelector("[data-overview-next]");
+    if (!image || !previous || !next || images.length < 2) return;
+    let index = 0;
+    const show = (nextIndex) => {
+      index = (nextIndex + images.length) % images.length;
+      image.src = images[index];
+    };
+    previous.onclick = () => show(index - 1);
+    next.onclick = () => show(index + 1);
+  });
+</script>

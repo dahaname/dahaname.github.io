@@ -23,7 +23,7 @@ const visible = columns.filter((column) => column.items.length > 0);
     <div class="meta-grid">
       {visible.map((column) => (
         <div>
-          <h3>{column.title}</h3>
+          <h4>{column.title}</h4>
           <ul>
             {column.items.map((item) => (
               <li>{item}</li>
@@ -33,7 +33,7 @@ const visible = columns.filter((column) => column.items.length > 0);
       ))}
       {note && (
         <aside class="warning-note">
-          <h3>{note.title}</h3>
+          <h4>{note.title}</h4>
           <p>{note.body}</p>
         </aside>
       )}

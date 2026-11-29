@@ -6,10 +6,22 @@
   "releaseDate": null,
   "status": "unannounced",
   "unitCount": 2,
-  "downloadUrl": null,
+  "downloadUrl": "https://github.com/dahaname/dahaname.github.io/releases/download/finn-cort-01/finn-cort-household.zip",
   "sections": [
     { "kind": "hero", "src": "/images/henford/lot/apart_main.png", "alt": "hero" },
-    { "kind": "framed", "title": "overview", "src": "/images/henford/lot/apart_overview.png", "alt": "overview" },
+    {
+      "kind": "slides",
+      "title": "overview",
+      "alt": "overview",
+      "images": [
+        "/images/henford/lot/apart_overview.png",
+        "/images/henford/lot/apart_main.png",
+        "/images/henford/lot/image%206.png",
+        "/images/henford/lot/image%208.png",
+        "/images/henford/lot/image%2011.png",
+        "/images/henford/lot/image%2014.png"
+      ]
+    },
     {
       "kind": "gallery",
       "title": "apartment1",

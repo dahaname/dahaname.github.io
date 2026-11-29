@@ -1,13 +1,15 @@
 ---
 interface Props {
   title?: string;
+  level?: 2 | 3 | 4;
   display?: boolean;
 }
 
-const { title, display = false } = Astro.props;
+const { title, level = 2, display = false } = Astro.props;
+const Tag = level === 4 ? "h4" : level === 3 ? "h3" : "h2";
 ---
 
-<section class:list={["page-section", { "is-display": display }]}>
-  {title && <h2>{title}</h2>}
+<section class:list={["page-section", { "is-display": display, "is-nested": level === 3, "is-sub": level === 4 }]}>
+  {title && <Tag>{title}</Tag>}
   <slot />
 </section>
