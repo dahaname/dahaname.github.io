@@ -1,0 +1,42 @@
+---
+interface Column {
+  title: string;
+  items: string[];
+}
+
+interface Note {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  columns: Column[];
+  note?: Note;
+}
+
+const { columns, note } = Astro.props;
+const visible = columns.filter((column) => column.items.length > 0);
+---
+
+{
+  (visible.length > 0 || note) && (
+    <div class="meta-grid">
+      {visible.map((column) => (
+        <div>
+          <h3>{column.title}</h3>
+          <ul>
+            {column.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {note && (
+        <aside class="warning-note">
+          <h3>{note.title}</h3>
+          <p>{note.body}</p>
+        </aside>
+      )}
+    </div>
+  )
+}

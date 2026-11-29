@@ -1,0 +1,170 @@
+---
+interface Props {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  order: string;
+  lotType: string;
+  name?: string;
+  date?: string;
+  open?: boolean;
+  href?: string;
+  label?: string;
+  tailEdge?: "top" | "right" | "bottom" | "left";
+  tailAt?: number;
+}
+
+const {
+  x,
+  y,
+  width,
+  height,
+  order,
+  lotType,
+  name,
+  date,
+  open = false,
+  href,
+  label,
+  tailEdge = "bottom",
+  tailAt,
+} = Astro.props;
+const tailWidth = 36;
+const tailHeight = 22;
+const radius = Math.min(open ? 36 : 22, width / 2 - tailWidth / 2 - 8, height / 2);
+const style = `left:${x}px;top:${y}px;width:${width}px;min-height:${height}px`;
+const Tag = href ? "a" : "div";
+
+function bubblePath(w: number, h: number, r: number, tailW: number, tailH: number, edge: string, at?: number) {
+  const half = tailW / 2;
+  const alongX = at ?? w / 2;
+  const alongY = at ?? h / 2;
+  const cx = Math.min(Math.max(alongX, r + half + 4), w - r - half - 4);
+  const cy = Math.min(Math.max(alongY, r + half + 4), h - r - half - 4);
+  if (edge === "right") {
+    return [
+      `M ${r} 0`,
+      `H ${w - r}`,
+      `A ${r} ${r} 0 0 1 ${w} ${r}`,
+      `V ${cy - half}`,
+      `L ${w + tailH} ${cy}`,
+      `L ${w} ${cy + half}`,
+      `V ${h - r}`,
+      `A ${r} ${r} 0 0 1 ${w - r} ${h}`,
+      `H ${r}`,
+      `A ${r} ${r} 0 0 1 0 ${h - r}`,
+      `V ${r}`,
+      `A ${r} ${r} 0 0 1 ${r} 0`,
+      "Z",
+    ].join(" ");
+  }
+  if (edge === "left") {
+    return [
+      `M ${r} 0`,
+      `H ${w - r}`,
+      `A ${r} ${r} 0 0 1 ${w} ${r}`,
+      `V ${h - r}`,
+      `A ${r} ${r} 0 0 1 ${w - r} ${h}`,
+      `H ${r}`,
+      `A ${r} ${r} 0 0 1 0 ${h - r}`,
+      `V ${cy + half}`,
+      `L ${-tailH} ${cy}`,
+      `L 0 ${cy - half}`,
+      `V ${r}`,
+      `A ${r} ${r} 0 0 1 ${r} 0`,
+      "Z",
+    ].join(" ");
+  }
+  if (edge === "top") {
+    return [
+      `M ${r} 0`,
+      `H ${cx - half}`,
+      `L ${cx} ${-tailH}`,
+      `L ${cx + half} 0`,
+      `H ${w - r}`,
+      `A ${r} ${r} 0 0 1 ${w} ${r}`,
+      `V ${h - r}`,
+      `A ${r} ${r} 0 0 1 ${w - r} ${h}`,
+      `H ${r}`,
+      `A ${r} ${r} 0 0 1 0 ${h - r}`,
+      `V ${r}`,
+      `A ${r} ${r} 0 0 1 ${r} 0`,
+      "Z",
+    ].join(" ");
+  }
+  return [
+    `M ${r} 0`,
+    `H ${w - r}`,
+    `A ${r} ${r} 0 0 1 ${w} ${r}`,
+    `V ${h - r}`,
+    `A ${r} ${r} 0 0 1 ${w - r} ${h}`,
+    `H ${cx + half}`,
+    `L ${cx} ${h + tailH}`,
+    `L ${cx - half} ${h}`,
+    `H ${r}`,
+    `A ${r} ${r} 0 0 1 0 ${h - r}`,
+    `V ${r}`,
+    `A ${r} ${r} 0 0 1 ${r} 0`,
+    "Z",
+  ].join(" ");
+}
+
+const shape = bubblePath(width, height, radius, tailWidth, tailHeight, tailEdge, tailAt);
+const viewBox =
+  tailEdge === "left"
+    ? `${-tailHeight} 0 ${width + tailHeight} ${height}`
+    : tailEdge === "top"
+      ? `0 ${-tailHeight} ${width} ${height + tailHeight}`
+      : tailEdge === "right"
+        ? `0 0 ${width + tailHeight} ${height}`
+        : `0 0 ${width} ${height + tailHeight}`;
+const shapeStyle =
+  tailEdge === "left"
+    ? "left:-22px;top:0;width:calc(100% + 22px);height:100%"
+    : tailEdge === "top"
+      ? "left:0;top:-22px;width:100%;height:calc(100% + 22px)"
+      : tailEdge === "right"
+        ? "left:0;top:0;width:calc(100% + 22px);height:100%"
+        : "left:0;top:0;width:100%;height:calc(100% + 22px)";
+---
+
+<Tag
+  class:list={["lot-card", { "is-link": Boolean(href), "is-open": open }]}
+  style={style}
+  {...(href ? { href, "aria-label": label } : {})}
+>
+  <svg class="lot-shape" style={shapeStyle} viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
+    <path d={shape} vector-effect="non-scaling-stroke"></path>
+  </svg>
+  {
+    open ? (
+      <>
+        <svg class="lot-check" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="32" fill="currentColor"></circle>
+          <path
+            d="M18.5 33.5 27.4 42.2 45.5 22.8"
+            fill="none"
+            stroke="var(--color-open)"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <hr class="lot-rule" />
+        <div class="lot-copy">
+          <p class="lot-order">{order}</p>
+          {name && <p class="lot-name">{name}</p>}
+          <p class="lot-type">{lotType}</p>
+        </div>
+      </>
+    ) : (
+      <>
+        <span class="lot-badge" aria-hidden="true">?</span>
+        <hr class="lot-rule" />
+        <p class="lot-order">{order}</p>
+        <p class="lot-type">{lotType}</p>
+        {date && <p class="lot-date">{date}</p>}
+      </>
+    )
+  }
+</Tag>

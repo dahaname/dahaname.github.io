@@ -1,0 +1,23 @@
+---
+import LanguageSwitcher from "../LanguageSwitcher.astro";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+  backHref: string;
+  backLabel: string;
+}
+
+const { locale, backHref, backLabel } = Astro.props;
+---
+
+<header class="page-header">
+  <a class="back-link" href={backHref}>
+    <svg class="back-arrow" viewBox="0 0 92 65" aria-hidden="true">
+      <path d="M34 2 2 32.5 34 63" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M6 32.5h84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+    </svg>
+    {backLabel}
+  </a>
+  <LanguageSwitcher locale={locale} />
+</header>

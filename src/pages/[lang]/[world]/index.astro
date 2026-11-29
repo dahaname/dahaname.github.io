@@ -1,0 +1,81 @@
+---
+import Base from "../../../layouts/Base.astro";
+import LanguageSwitcher from "../../../components/LanguageSwitcher.astro";
+import LotCard from "../../../components/LotCard.astro";
+import TitlePlaque from "../../../components/TitlePlaque.astro";
+import { releasePath } from "../../../i18n/config";
+import { formatReleaseDate, getLotCopy, getUi, getWorld, requireLocale, worldPaths } from "../../../lib/content";
+
+export function getStaticPaths() {
+  return worldPaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const world = getWorld(locale, Astro.params.world ?? "");
+if (!world) {
+  return new Response(null, { status: 404 });
+}
+const ui = getUi(locale);
+---
+
+<Base locale={locale} theme={world.theme} title={`${world.copy.calendarTitle} — ${world.copy.name}`} description={world.copy.description} imageAlt={world.copy.mapAlt}>
+  <a class="skip-link" href="#world-map">{ui.skipToContent}</a>
+  <LanguageSwitcher locale={locale} fixed />
+  <main class="map-page" id="world-map">
+    <div class="stage">
+      <div class="canvas">
+        <img class="map-image" src={world.map.src} alt={world.copy.mapAlt} width={world.map.width} height={world.map.height} />
+        <TitlePlaque
+          x={world.plaque.x}
+          y={world.plaque.y}
+          width={world.plaque.width}
+          height={world.plaque.height}
+          kicker={world.copy.calendarTitle}
+          title={world.copy.name}
+          credit={world.copy.credit}
+        />
+        {
+          world.lots.map((lot) => {
+            const copy = getLotCopy(locale, world.id, lot.id);
+            const href = lot.releaseId ? releasePath(locale, lot.releaseId, world.id) : undefined;
+            const date = lot.releaseDate ? formatReleaseDate(lot.releaseDate, locale) : undefined;
+            return (
+              <LotCard
+                x={lot.x}
+                y={lot.y}
+                width={lot.width}
+                height={lot.height}
+                order={copy.order}
+                name={copy.name}
+                lotType={copy.type}
+                date={date}
+                open={Boolean(lot.releaseId)}
+                href={href}
+                label={href ? ui.openRelease.replace("{order}", copy.order) : undefined}
+                tailEdge={"tailEdge" in lot ? lot.tailEdge : "bottom"}
+                tailAt={"tailAt" in lot ? lot.tailAt : undefined}
+              />
+            );
+          })
+        }
+      </div>
+    </div>
+  </main>
+  <script is:inline>
+    function fitMap() {
+      var stage = document.querySelector(".stage");
+      var canvas = document.querySelector(".canvas");
+      if (!stage || !canvas) return;
+      var scale = stage.clientWidth / 3840;
+      canvas.style.setProperty("--map-scale", String(scale));
+      canvas.style.transform = "scale(" + scale + ")";
+    }
+    fitMap();
+    window.addEventListener("resize", fitMap);
+    try {
+      sessionStorage.setItem("intro-seen", "1");
+    } catch (error) {
+      /* Decorative only. */
+    }
+  </script>
+</Base>

@@ -1,0 +1,67 @@
+{
+  "title": "Finn-cort / 2 apartments",
+  "subtitle": "Residential rent · 30x20",
+  "description": "Residential rent on a 30x20 lot in Henford-on-Bagley.",
+  "overviewTitle": "Overview",
+  "residentsTitle": "Residents",
+  "downloadTitle": "Download info",
+  "lotHeading": "Lot",
+  "charactersHeading": "Characters",
+  "warningTitle": "Warning",
+  "warning": "Some CC details have changed CAS categories. If you don’t want them replaced in your Mods folder, do not accept the replacement.",
+  "lotFacts": [
+    "No CC-content",
+    "Size: 30x20",
+    "Type: Residential rental",
+    "Address: Finn-Core Side",
+    "File size: 30 Mb"
+  ],
+  "characterFacts": [
+    "No sliders and presets",
+    "Full EA wardrobe",
+    "Includes CC: face and body details, hair, accessories",
+    "Family dynamics, traits, and orientation are set",
+    "File size: 30 Mb"
+  ],
+  "downloadDetail": "Lot & Characters · 35 MB",
+  "labels": {
+    "hero": "Finn-cort apartments",
+    "overview": "Overview",
+    "apartment1": "Apartment 1",
+    "apartment2": "Apartment 2",
+    "residents": "Residents",
+    "familyNote": "No presets and sliders · Full EA wardrobe · Includes CC",
+    "mulls": "The Mull household",
+    "oconnells": "The O'Connell household"
+  },
+  "characters": {
+    "thomas": {
+      "name": "Thomas Mull",
+      "meta": "Young adult · Actor",
+      "bio": "Young starting actor. Looking for jobs in theatre, he has a dream to become a famous author in cinema.",
+      "traits": ["Romantic", "Self-Essentric", "Cat lover"],
+      "alts": { "portrait": "Thomas Mull" }
+    },
+    "maria": {
+      "name": "Maria Mull",
+      "meta": "Adult · Photographer",
+      "bio": "Famous fashion photographer. Has a popularity in concrete circles. Married to a young actor, lives in her own elite apartment, loves experiments.",
+      "traits": ["Romantic", "Self-Essentric", "Cat lover"],
+      "alts": { "portrait": "Maria Mull" }
+    },
+    "linfa": {
+      "name": "Linfa O'Connell",
+      "meta": "Adult · Maid",
+      "bio": "",
+      "traits": ["Romantic", "Self-Essentric", "Cat lover"],
+      "alts": { "portrait": "Linfa O'Connell" }
+    },
+    "finn": {
+      "name": "Finn O'Connell",
+      "meta": "Teen · High-school student",
+      "bio": "",
+      "traits": ["Romantic", "Self-Essentric", "Cat lover"],
+      "alts": { "portrait": "Finn O'Connell" }
+    }
+  }
+}

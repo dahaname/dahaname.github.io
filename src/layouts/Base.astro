@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import {
+  htmlLang,
+  ogLocale,
+  swapLocale,
+  type Locale,
+} from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  theme?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+const { locale, title, description, theme = "henford", image = "/images/henford/map.jpg", imageAlt = "" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const enUrl = new URL(swapLocale(Astro.url.pathname, "en"), Astro.site);
+const ruUrl = new URL(swapLocale(Astro.url.pathname, "ru"), Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const alternateOg = locale === "en" ? ogLocale.ru : ogLocale.en;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]} data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="ru" href={ruUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={enUrl.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={imageUrl.href} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:locale:alternate" content={alternateOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("intro-seen") === "1") {
+          document.documentElement.classList.add("intro-seen");
+        }
+      } catch (error) {
+        /* Storage can be blocked. The intro is decorative. */
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var link = target.closest("[data-set-lang]");
+        if (!link) return;
+        var lang = link.getAttribute("data-set-lang");
+        if (lang !== "en" && lang !== "ru") return;
+        try {
+          localStorage.setItem("reveal-lang", lang);
+          document.cookie = "reveal-lang=" + lang + ";path=/;max-age=31536000;SameSite=Lax";
+          sessionStorage.setItem("intro-seen", "1");
+        } catch (error) {
+          /* Preference is also stored by the server when it can see the cookie. */
+        }
+      });
+    </script>
+  </body>
+</html>

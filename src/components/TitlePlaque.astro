@@ -1,0 +1,36 @@
+---
+interface Props {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  kicker: string;
+  title: string;
+  credit: string;
+}
+
+const { x, y, width, height, kicker, title, credit } = Astro.props;
+const style = `left:${x}px;top:${y}px;width:${width}px;min-height:${height}px`;
+---
+
+<header class="plaque" style={style}>
+  <svg class="plaque-frame" viewBox="0 0 1089 328" preserveAspectRatio="none" overflow="visible" aria-hidden="true">
+    <path
+      d="M45.9724 3.51351L1042.64 4.75784C1042.6 32.8329 1056.62 46.8879 1084.7 46.923L1084.4 282.052C1056.33 282.016 1042.27 296.036 1042.24 324.112L45.5737 322.867C45.6088 294.792 31.5888 280.737 3.51373 280.702L3.80729 45.5735C31.8823 45.6086 45.9374 31.5886 45.9724 3.51351Z"
+      fill="#34493E"
+      stroke="#B4A17A"
+      stroke-width="7.01877"></path>
+  </svg>
+  <svg class="plaque-inner" viewBox="0 0 1035 275" preserveAspectRatio="none" overflow="visible" aria-hidden="true">
+    <path
+      d="M40.2978 1.40562L994.849 2.59737C999.502 23.6595 1012.35 36.5433 1033.4 41.2488L1033.16 234.265C1012.1 236.578 999.22 249.43 994.512 272.82L39.9604 271.628C35.3104 248.226 22.4588 235.342 1.40541 232.977L1.64638 39.9606C22.7085 35.3077 35.5923 22.4561 40.2978 1.40562Z"
+      fill="none"
+      stroke="#DBCEA9"
+      stroke-width="2.80751"></path>
+  </svg>
+  <div class="plaque-copy">
+    <p class="plaque-kicker">{kicker}</p>
+    <h1 class="plaque-title">{title}</h1>
+    <p class="plaque-credit">{credit}</p>
+  </div>
+</header>

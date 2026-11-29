@@ -1,0 +1,155 @@
+---
+import Base from "../../../layouts/Base.astro";
+import MetaGrid from "../../../components/library/MetaGrid.astro";
+import PageHeader from "../../../components/library/PageHeader.astro";
+import PageSection from "../../../components/library/PageSection.astro";
+import { worldPath } from "../../../i18n/config";
+import { getRelease, getUi, getWorld, releasePaths, requireLocale } from "../../../lib/content";
+
+export function getStaticPaths() {
+  return releasePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const worldId = Astro.params.world ?? "";
+const releaseId = Astro.params.release ?? "";
+const world = getWorld(locale, worldId);
+const release = getRelease(locale, worldId, releaseId);
+if (!world || !release) {
+  return new Response(null, { status: 404 });
+}
+
+const ui = getUi(locale);
+const copy = release.copy;
+const backHref = worldPath(locale, world.id);
+const label = (key?: string) => (key ? copy.labels[key] ?? "" : "");
+const people = new Map(release.characters.map((character) => [character.id, character]));
+const hero = release.sections.find((section) => section.kind === "hero");
+const warning = copy.warning.trim();
+---
+
+<Base
+  locale={locale}
+  theme={world.theme}
+  title={`${copy.title} — ${world.copy.name}`}
+  description={copy.description}
+  image={hero?.src}
+  imageAlt={label(hero?.alt)}
+>
+  <a class="skip-link" href="#release">{ui.skipToContent}</a>
+  <div class="release-page">
+    <PageHeader locale={locale} backHref={backHref} backLabel={ui.backToMap} />
+    <main class="page-main" id="release">
+      <header class="release-title">
+        <h1>{copy.title}</h1>
+        {copy.subtitle && <p class="release-subtitle">{copy.subtitle}</p>}
+      </header>
+
+      {
+        release.sections.map((section) => {
+          if (section.kind === "hero" && section.src) {
+            return <img class="frame-image" src={section.src} alt={label(section.alt)} />;
+          }
+          if (section.kind === "framed" && section.src) {
+            return (
+              <PageSection title={label(section.title)}>
+                <img class="frame-image" src={section.src} alt={label(section.alt)} />
+              </PageSection>
+            );
+          }
+          if (section.kind === "gallery") {
+            const heading = label(section.title);
+            return (
+              <PageSection title={heading}>
+                <div class="shot-grid">
+                  {section.images.map((src, index) => (
+                    <img src={src} alt={`${heading} ${index + 1}`} />
+                  ))}
+                </div>
+              </PageSection>
+            );
+          }
+          if (section.kind === "people") {
+            return (
+              <PageSection title={label(section.title)}>
+                {section.ids.map((id) => {
+                  const character = people.get(id);
+                  const person = copy.characters[id];
+                  if (!character || !person) return null;
+                  return (
+                    <article class:list={["resident", { "is-end": character.imageSide === "end" }]}>
+                      <div class="resident-photo">
+                        {character.images.map((image) => (
+                          <img src={image.src} alt={person.alts[image.alt] ?? person.name} />
+                        ))}
+                      </div>
+                      <div>
+                        <h3>{person.name}</h3>
+                        {person.meta && <p class="resident-meta">{person.meta}</p>}
+                        {person.bio && <p class="resident-bio">{person.bio}</p>}
+                        {person.traits.length > 0 && (
+                          <ul class="trait-list">
+                            {person.traits.map((trait) => (
+                              <li>{trait}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </PageSection>
+            );
+          }
+          if (section.kind === "band" && section.src) {
+            return (
+              <figure class="page-section">
+                <img class="band-image" src={section.src} alt={label(section.alt)} />
+                {section.caption && <figcaption class="band-caption">{label(section.caption)}</figcaption>}
+              </figure>
+            );
+          }
+          return null;
+        })
+      }
+
+      <PageSection title={copy.downloadTitle} display>
+        <MetaGrid
+          columns={[
+            { title: copy.lotHeading, items: copy.lotFacts },
+            { title: copy.charactersHeading, items: copy.characterFacts },
+          ]}
+          note={warning ? { title: copy.warningTitle, body: warning } : undefined}
+        />
+      </PageSection>
+
+      {
+        (release.downloadUrl || copy.downloadDetail) && (
+          <div class="download-action">
+            {release.downloadUrl ? (
+              <a class="button" href={release.downloadUrl}>
+                <strong>{ui.download}</strong>
+                {copy.downloadDetail && <span>{copy.downloadDetail}</span>}
+              </a>
+            ) : (
+              <button class="button" type="button" disabled title={ui.downloadUnavailable}>
+                <strong>{ui.download}</strong>
+                {copy.downloadDetail && <span>{copy.downloadDetail}</span>}
+              </button>
+            )}
+          </div>
+        )
+      }
+
+      <p>
+        <a class="back-link" href={backHref}>
+          <svg class="back-arrow" viewBox="0 0 92 65" aria-hidden="true">
+            <path d="M34 2 2 32.5 34 63" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M6 32.5h84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          {ui.backToMap}
+        </a>
+      </p>
+    </main>
+  </div>
+</Base>

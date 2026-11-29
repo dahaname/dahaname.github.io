@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+*.log
+
+# Source art that is not part of the published site.
+/Hanford_Calendar.png
+/house_image.jpg
+/husband.png
+/wife.png
+/mother_outfit.png
+/mother_portrait.png
+/son_portrait.png
+/son_putfit.png

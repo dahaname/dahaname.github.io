@@ -1,0 +1,123 @@
+{
+  "id": "henford",
+  "slug": "henford",
+  "authors": ["badasssims", "dahaname"],
+  "map": {
+    "width": 3840,
+    "height": 2160,
+    "src": "/images/henford/map.jpg"
+  },
+  "plaque": {
+    "x": 2822,
+    "y": 41.52,
+    "width": 951.5,
+    "height": 282.2
+  },
+  "openIcon": "/images/henford/lot-open.svg",
+  "lots": [
+    {
+      "id": "nightclub",
+      "x": 1122,
+      "y": 147,
+      "width": 300,
+      "height": 268,
+      "tailEdge": "right",
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "residence-west",
+      "x": 1299,
+      "y": 549,
+      "width": 300,
+      "height": 268,
+      "tailEdge": "right",
+      "tailAt": 134,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "residence-east",
+      "x": 1838,
+      "y": 369,
+      "width": 300,
+      "height": 268,
+      "tailEdge": "left",
+      "tailAt": 134,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "park",
+      "x": 562.8,
+      "y": 543.4,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "college",
+      "x": 1704.4,
+      "y": 763.4,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "pub",
+      "x": 1876.8,
+      "y": 1357.4,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "bookshop",
+      "x": 2405,
+      "y": 1464.8,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "cafe",
+      "x": 2720,
+      "y": 1377.8,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "rental-4",
+      "x": 2156.8,
+      "y": 1621.2,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    },
+    {
+      "id": "rental-2",
+      "x": 2239.41,
+      "y": 398.65,
+      "width": 361,
+      "height": 317,
+      "releaseId": "01",
+      "releaseDate": null
+    },
+    {
+      "id": "estate",
+      "x": 2695.3,
+      "y": 536.1,
+      "width": 300,
+      "height": 268,
+      "releaseId": null,
+      "releaseDate": null
+    }
+  ]
+}

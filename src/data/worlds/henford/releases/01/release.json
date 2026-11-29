@@ -1,0 +1,71 @@
+{
+  "id": "01",
+  "worldId": "henford",
+  "lotId": "rental-2",
+  "authors": ["badasssims", "dahaname"],
+  "releaseDate": null,
+  "status": "unannounced",
+  "unitCount": 2,
+  "downloadUrl": null,
+  "sections": [
+    { "kind": "hero", "src": "/images/henford/lot/apart_main.png", "alt": "hero" },
+    { "kind": "framed", "title": "overview", "src": "/images/henford/lot/apart_overview.png", "alt": "overview" },
+    {
+      "kind": "gallery",
+      "title": "apartment1",
+      "images": [
+        "/images/henford/lot/image%206.png",
+        "/images/henford/lot/image%207.png",
+        "/images/henford/lot/image%208.png",
+        "/images/henford/lot/image%209.png",
+        "/images/henford/lot/image%2010.png",
+        "/images/henford/lot/image%2011.png",
+        "/images/henford/lot/image%2012.png",
+        "/images/henford/lot/image%2013.png",
+        "/images/henford/lot/image%2014.png"
+      ]
+    },
+    { "kind": "people", "title": "residents", "ids": ["thomas", "maria"] },
+    { "kind": "band", "src": "/images/henford/characters/apart_1_family.png", "alt": "mulls", "caption": "familyNote" },
+    {
+      "kind": "gallery",
+      "title": "apartment2",
+      "images": [
+        "/images/henford/lot/image%206.png",
+        "/images/henford/lot/image%207.png",
+        "/images/henford/lot/image%208.png",
+        "/images/henford/lot/image%209.png",
+        "/images/henford/lot/image%2010.png",
+        "/images/henford/lot/image%2011.png",
+        "/images/henford/lot/image%2012.png",
+        "/images/henford/lot/image%2013.png",
+        "/images/henford/lot/image%2014.png"
+      ]
+    },
+    { "kind": "people", "title": "residents", "ids": ["linfa", "finn"] },
+    { "kind": "band", "src": "/images/henford/characters/apart_2_family.png", "alt": "oconnells" }
+  ],
+  "characters": [
+    {
+      "id": "thomas",
+      "imageSide": "start",
+      "images": [{ "src": "/images/henford/characters/thimas_mull_info.png", "alt": "portrait" }]
+    },
+    {
+      "id": "maria",
+      "imageSide": "end",
+      "images": [{ "src": "/images/henford/characters/maria_mull_info.png", "alt": "portrait" }]
+    },
+    {
+      "id": "linfa",
+      "imageSide": "start",
+      "images": [{ "src": "/images/henford/characters/linfa_oconnell_info.png", "alt": "portrait" }]
+    },
+    {
+      "id": "finn",
+      "imageSide": "end",
+      "images": [{ "src": "/images/henford/characters/finn_oconnel_info.png", "alt": "portrait" }]
+    }
+  ],
+  "relationships": []
+}

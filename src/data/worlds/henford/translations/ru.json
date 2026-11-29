@@ -1,0 +1,20 @@
+{
+  "name": "Хэнфорд-он-Бэгли",
+  "calendarTitle": "Календарь сюрпризов",
+  "credit": "badasssims x dahaname",
+  "mapAlt": "Иллюстрированная карта Хэнфорда-он-Бэгли",
+  "description": "Календарь сюрпризов Хэнфорда-он-Бэгли. Смотрите участки и откройте первый релиз.",
+  "lots": {
+    "nightclub": { "order": "???", "type": "Ночной клуб" },
+    "residence-west": { "order": "???", "type": "Жилой дом" },
+    "residence-east": { "order": "???", "type": "Жилой дом" },
+    "park": { "order": "???", "type": "Парк" },
+    "college": { "order": "???", "type": "Колледж" },
+    "pub": { "order": "???", "type": "Паб" },
+    "bookshop": { "order": "???", "type": "Книжный магазин" },
+    "cafe": { "order": "???", "type": "Кафе" },
+    "rental-4": { "order": "???", "type": "Съёмное жильё (4 кв)" },
+    "rental-2": { "order": "01", "name": "Финн-кор, 30x20", "type": "Съёмное жильё на 2 квартиры" },
+    "estate": { "order": "???", "type": "Поместье с конюшней" }
+  }
+}

@@ -1,0 +1,27 @@
+[data-theme="henford"] {
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-canvas: #ffffff;
+  --color-map: #c5d4bc;
+  --color-stage: #c9d8bf;
+  --color-accent: #34493e;
+  --color-accent-deep: #24352d;
+  --color-button: #3f533d;
+  --color-highlight: #b4a17a;
+  --color-highlight-soft: #dbcea9;
+  --color-cream: #f4ecd7;
+  --color-cream-deep: #e8ddbd;
+  --color-card: rgba(111, 119, 117, 0.62);
+  --color-card-line: #ffffff;
+  --color-card-muted: #ccd4d8;
+  --color-card-text: #f9fbfc;
+  --color-muted: #3d3d3d;
+  --color-warning: rgba(217, 217, 217, 0.57);
+  --color-open: #f6f3e6;
+  --color-open-ink: #3f533d;
+  --color-open-muted: #606b57;
+  --color-open-line: #d4d9c7;
+  --color-open-dash: #c4a86a;
+  --font-display: "Georgia", "Source Serif 4", "Noto Serif", serif;
+  --font-body: "Lora", "Georgia", "Source Serif 4", serif;
+}
