@@ -193,6 +193,34 @@ a { color: inherit; }
   font-size: 32px;
 }
 
+.map-attribution {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  color: var(--green-deep);
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.map-attribution a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.map-attribution a:hover,
+.map-attribution a:focus-visible {
+  color: var(--ink);
+}
+
 .lot-card {
   position: absolute;
   z-index: 3;

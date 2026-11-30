@@ -13,6 +13,10 @@
     "width": 951.5,
     "height": 282.2
   },
+  "mapAttribution": {
+    "name": "filipesims",
+    "url": "https://www.patreon.com/cw/filipesims_art"
+  },
   "openIcon": "/images/henford/lot-open.svg",
   "lots": [
     {

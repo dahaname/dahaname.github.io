@@ -59,6 +59,16 @@ const ui = getUi(locale);
           })
         }
       </div>
+      {
+        world.mapAttribution && world.copy.mapCredit && (
+          <p class="map-attribution" hidden>
+            {world.copy.mapCredit}{" "}
+            <a href={world.mapAttribution.url} target="_blank" rel="noopener noreferrer">
+              {world.mapAttribution.name}
+            </a>
+          </p>
+        )
+      }
     </div>
   </main>
   <script is:inline>
@@ -117,6 +127,20 @@ const ui = getUi(locale);
       var tx = place(viewW, mapW, box.left, box.right, scale, true);
       var ty = place(viewH, mapH, box.top, box.bottom, scale, false);
       canvas.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+      placeMapCredit();
+    }
+
+    function placeMapCredit() {
+      var credit = document.querySelector(".map-attribution");
+      var plaque = document.querySelector(".plaque");
+      var stage = document.querySelector(".stage");
+      if (!credit || !plaque || !stage) return;
+      var stageRect = stage.getBoundingClientRect();
+      var plaqueRect = plaque.getBoundingClientRect();
+      credit.style.left = plaqueRect.left - stageRect.left + "px";
+      credit.style.width = plaqueRect.width + "px";
+      credit.style.top = plaqueRect.bottom - stageRect.top + 8 + "px";
+      credit.hidden = false;
     }
     fitMap();
     window.addEventListener("resize", fitMap);

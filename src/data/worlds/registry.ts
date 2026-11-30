@@ -11,12 +11,25 @@ export interface ReleaseRecord {
   translations: Record<Locale, typeof henfordRelease01En>;
 }
 
+export interface MapAttribution {
+  name: string;
+  url: string;
+}
+
+type WorldShared = Omit<typeof henfordWorld, "mapAttribution"> & {
+  mapAttribution?: MapAttribution;
+};
+
+type WorldCopy = Omit<typeof henfordEn, "mapCredit"> & {
+  mapCredit?: string;
+};
+
 export interface WorldRecord {
   id: string;
   default: boolean;
   theme: string;
-  shared: typeof henfordWorld;
-  translations: Record<Locale, typeof henfordEn>;
+  shared: WorldShared;
+  translations: Record<Locale, WorldCopy>;
   releases: ReleaseRecord[];
 }
 
