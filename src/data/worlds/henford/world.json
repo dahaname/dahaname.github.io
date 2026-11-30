@@ -7,6 +7,10 @@
     "height": 2160,
     "src": "/images/henford/map.jpg"
   },
+  "mapAttribution": {
+    "name": "filipesims",
+    "url": "https://www.patreon.com/cw/filipesims_art"
+  },
   "plaque": {
     "x": 2822,
     "y": 41.52,

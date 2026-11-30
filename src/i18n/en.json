@@ -5,6 +5,7 @@
   "skipToContent": "Skip to content",
   "backToMap": "Back to the map",
   "openRelease": "Open release {order}",
+  "mapAttribution": "Map illustration by {name}",
   "download": "Download",
   "downloadUnavailable": "The download file will be added with the release.",
   "previousPhoto": "Previous photo",

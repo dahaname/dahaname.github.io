@@ -16,6 +16,8 @@ if (!world) {
   return new Response(null, { status: 404 });
 }
 const ui = getUi(locale);
+const mapAttribution = world.mapAttribution;
+const [attributionBefore, attributionAfter = ""] = ui.mapAttribution.split("{name}");
 ---
 
 <Base locale={locale} theme={world.theme} title={`${world.copy.calendarTitle} — ${world.copy.name}`} description={world.copy.description} imageAlt={world.copy.mapAlt}>
@@ -59,6 +61,11 @@ const ui = getUi(locale);
           })
         }
       </div>
+      {
+        mapAttribution && (
+          <p class="map-attribution" data-map-attribution>{attributionBefore}<a href={mapAttribution.url}>{mapAttribution.name}</a>{attributionAfter}</p>
+        )
+      }
     </div>
   </main>
   <script is:inline>
@@ -117,9 +124,29 @@ const ui = getUi(locale);
       var tx = place(viewW, mapW, box.left, box.right, scale, true);
       var ty = place(viewH, mapH, box.top, box.bottom, scale, false);
       canvas.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+      placeAttribution(stage, canvas);
+    }
+
+    function placeAttribution(stage, canvas) {
+      var credit = stage.querySelector("[data-map-attribution]");
+      var plaque = canvas.querySelector(".plaque");
+      if (!credit || !plaque) return;
+      var stageRect = stage.getBoundingClientRect();
+      var plaqueRect = plaque.getBoundingClientRect();
+      var size = 12;
+      credit.style.fontSize = size + "px";
+      credit.style.left = plaqueRect.left + plaqueRect.width / 2 - stageRect.left + "px";
+      credit.style.top = plaqueRect.bottom - stageRect.top + 8 + "px";
+      credit.style.width = "auto";
+      var room = plaqueRect.width - 4;
+      if (room > 0 && credit.scrollWidth > room) {
+        credit.style.fontSize = (size * room / credit.scrollWidth) + "px";
+      }
+      credit.classList.add("is-placed");
     }
     fitMap();
     window.addEventListener("resize", fitMap);
+    if (document.fonts) document.fonts.ready.then(fitMap);
     if (window.ResizeObserver) {
       var stage = document.querySelector(".stage");
       if (stage) new ResizeObserver(fitMap).observe(stage);
