@@ -5,6 +5,7 @@
   "skipToContent": "Перейти к содержанию",
   "backToMap": "Назад к карте",
   "openRelease": "Открыть релиз {order}",
+  "mapAttribution": "Автор карты — {name}",
   "download": "Скачать",
   "downloadUnavailable": "Файл для скачивания появится вместе с релизом.",
   "previousPhoto": "Предыдущее фото",

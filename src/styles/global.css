@@ -193,6 +193,37 @@ a { color: inherit; }
   font-size: 32px;
 }
 
+.map-attribution {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  visibility: hidden;
+  color: var(--green-deep);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.map-attribution.is-placed { visibility: visible; }
+
+.map-attribution a {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.map-attribution a:focus-visible {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 2px;
+}
+
 .lot-card {
   position: absolute;
   z-index: 3;
