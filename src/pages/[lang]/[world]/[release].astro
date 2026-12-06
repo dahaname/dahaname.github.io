@@ -76,7 +76,9 @@ const warning = copy.warning.trim();
     <main class="page-main" id="release">
       <header class="release-title">
         <h1>{copy.title}</h1>
-        {copy.subtitle && <p class="release-subtitle">{copy.subtitle}</p>}
+        {copy.subtitle.map((line) => (
+          <p class="release-subtitle">{line}</p>
+        ))}
       </header>
 
       {hero?.src && <img class="frame-image" src={hero.src} alt={label(hero.alt)} />}

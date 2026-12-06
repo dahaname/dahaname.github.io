@@ -1,7 +1,7 @@
 {
-  "title": "Finn-cort / 2 apartments",
-  "subtitle": "Residential rent · 30x20",
-  "description": "Residential rent on a 30x20 lot in Henford-on-Bagley.",
+  "title": "2 apartment townhouse / 2 families",
+  "subtitle": ["5 Cobblebottom Street, Finchwick", "Residential, 30x20"],
+  "description": "2 apartment townhouse for 2 families at 5 Cobblebottom Street, Finchwick.",
   "overviewTitle": "Overview",
   "residentsTitle": "Residents",
   "downloadTitle": "Download info",
@@ -12,8 +12,8 @@
   "lotFacts": [
     "No CC-content",
     "Size: 30x20",
-    "Type: Residential rental",
-    "Address: Finn-Core Side",
+    "Type: Residential",
+    "Address: 5 Cobblebottom Street, Finchwick",
     "File size: 30 Mb"
   ],
   "characterFacts": [
@@ -25,7 +25,7 @@
   ],
   "downloadDetail": "Lot & Characters · 162 MB",
   "labels": {
-    "hero": "Finn-cort apartments",
+    "hero": "2 apartment townhouse",
     "overview": "Overview",
     "apartment1": "Apartment 1",
     "apartment2": "Apartment 2",

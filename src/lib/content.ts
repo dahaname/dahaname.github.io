@@ -21,7 +21,7 @@ export interface CharacterCopy {
 
 export interface ReleaseCopy {
   title: string;
-  subtitle: string;
+  subtitle: string[];
   description: string;
   overviewTitle: string;
   residentsTitle: string;

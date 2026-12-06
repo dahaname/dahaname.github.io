@@ -1,7 +1,7 @@
 {
-  "title": "Финн-корт / 2 квартиры",
-  "subtitle": "Съёмное жильё · 30x20",
-  "description": "Съёмное жильё на участке 30x20 в Хэнфорде-он-Бэгли.",
+  "title": "Таунхаус на 2 квартиры / 2 семьи",
+  "subtitle": ["5 Cobblebottom Street, Finchwick", "Жилой, 30x20"],
+  "description": "Таунхаус на 2 квартиры для двух семей: 5 Cobblebottom Street, Finchwick.",
   "overviewTitle": "Обзор",
   "residentsTitle": "Жители",
   "downloadTitle": "О загрузке",
@@ -12,8 +12,8 @@
   "lotFacts": [
     "Без CC",
     "Размер: 30x20",
-    "Тип: съёмное жильё",
-    "Адрес: Finn-Core Side",
+    "Тип: жилой",
+    "Адрес: 5 Cobblebottom Street, Finchwick",
     "Размер файла: 30 МБ"
   ],
   "characterFacts": [
@@ -25,7 +25,7 @@
   ],
   "downloadDetail": "Участок и персонажи · 162 МБ",
   "labels": {
-    "hero": "Апартаменты Финн-корт",
+    "hero": "Таунхаус на 2 квартиры",
     "overview": "Обзор",
     "apartment1": "Квартира 1",
     "apartment2": "Квартира 2",

@@ -8,10 +8,41 @@ interface Props {
 }
 
 const { images, alts, previousLabel, nextLabel, closeLabel } = Astro.props;
+
+function shotColumns(count: number): number {
+  if (count <= 1) return 1;
+  const evenCount = count % 2 === 0;
+  let best = 0;
+  let bestScore = Infinity;
+  for (let columns = 2; columns <= Math.min(4, count); columns += 1) {
+    if (count % columns !== 0) continue;
+    const rows = count / columns;
+    const bothEven = columns % 2 === 0 && rows % 2 === 0;
+    const score = Math.abs(columns - rows) + (columns < rows ? 0.5 : 0) - (evenCount && bothEven ? 2 : 0);
+    if (score < bestScore) {
+      best = columns;
+      bestScore = score;
+    }
+  }
+  if (best) return best;
+  let uneven = Math.min(3, count);
+  let gaps = Infinity;
+  for (let columns = 2; columns <= Math.min(4, count); columns += 1) {
+    const remainder = count % columns;
+    const empty = remainder === 0 ? 0 : columns - remainder;
+    if (empty < gaps || (empty === gaps && columns > uneven)) {
+      gaps = empty;
+      uneven = columns;
+    }
+  }
+  return uneven;
+}
+
+const columns = shotColumns(images.length);
 ---
 
 <div data-shot-grid>
-  <div class="shot-grid">
+  <div class:list={["shot-grid", `cols-${columns}`]}>
     {
       images.map((src, index) => (
         <button class="shot" type="button" data-shot-open={index} aria-label={alts[index]}>

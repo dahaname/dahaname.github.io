@@ -14,27 +14,21 @@
       "title": "overview",
       "alt": "overview",
       "images": [
-        "/images/henford/lot/apart_overview.png",
-        "/images/henford/lot/apart_main.png",
-        "/images/henford/lot/image%206.png",
-        "/images/henford/lot/image%208.png",
-        "/images/henford/lot/image%2011.png",
-        "/images/henford/lot/image%2014.png"
+        "/images/henford/lot/caroussel_1.png",
+        "/images/henford/lot/caroussel_2.png",
+        "/images/henford/lot/caroussel_3.png"
       ]
     },
     {
       "kind": "gallery",
       "title": "apartment1",
       "images": [
-        "/images/henford/lot/image%206.png",
-        "/images/henford/lot/image%207.png",
-        "/images/henford/lot/image%208.png",
-        "/images/henford/lot/image%209.png",
-        "/images/henford/lot/image%2010.png",
-        "/images/henford/lot/image%2011.png",
-        "/images/henford/lot/image%2012.png",
-        "/images/henford/lot/image%2013.png",
-        "/images/henford/lot/image%2014.png"
+        "/images/henford/lot/apt_1.1.png",
+        "/images/henford/lot/apt_1.2.png",
+        "/images/henford/lot/apt_1.3.png",
+        "/images/henford/lot/apt_1.4.png",
+        "/images/henford/lot/apt_1.5.png",
+        "/images/henford/lot/apt_1.6.png"
       ]
     },
     { "kind": "people", "title": "residents", "ids": ["thomas", "maria"] },
@@ -43,15 +37,12 @@
       "kind": "gallery",
       "title": "apartment2",
       "images": [
-        "/images/henford/lot/image%206.png",
-        "/images/henford/lot/image%207.png",
-        "/images/henford/lot/image%208.png",
-        "/images/henford/lot/image%209.png",
-        "/images/henford/lot/image%2010.png",
-        "/images/henford/lot/image%2011.png",
-        "/images/henford/lot/image%2012.png",
-        "/images/henford/lot/image%2013.png",
-        "/images/henford/lot/image%2014.png"
+        "/images/henford/lot/apt_2.1.png",
+        "/images/henford/lot/apt_2.2.png",
+        "/images/henford/lot/apt_2.3.png",
+        "/images/henford/lot/apt_2.4.png",
+        "/images/henford/lot/apt_2.5.png",
+        "/images/henford/lot/apt_2.6.png"
       ]
     },
     { "kind": "people", "title": "residents", "ids": ["linfa", "finn"] },
